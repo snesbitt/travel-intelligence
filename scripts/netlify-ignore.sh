@@ -9,7 +9,7 @@
 # so the SERVED files are exactly what's in the repo:
 #   *.html        pages (index, about, guide, roadmap, 404)
 #   app.js, style.css, sw.js
-#   icons/**, manifest.json
+#   icons/**, manifest.json, robots.txt
 #   netlify/**, netlify.toml, package.json/package-lock.json
 # Doc/dev-only churn skips the deploy: *.md, tests/, .gitignore.
 #
@@ -32,6 +32,7 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   sw.js \
   icons \
   manifest.json \
+  robots.txt \
   netlify \
   netlify.toml \
   data \
