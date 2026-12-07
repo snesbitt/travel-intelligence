@@ -22,6 +22,11 @@ name: Weekly concert match check
 # run starts before 10 am Pacific all year: 18:05 UTC is 10:05 PST and
 # 11:05 PDT). The 5-minute offset from the old function's Monday firing no
 # longer matters now that it's retired.
+#
+# 2026-12-07: a failure no longer opens a GitHub issue or turns the run red
+# (both email Susan). It is reported to the daily sites brief instead: the
+# record-status job writes pass or fail, with the reason, to checks.json on
+# the check-status branch. See scripts/record-check.mjs.
 
 on:
   schedule:
@@ -30,11 +35,17 @@ on:
 
 permissions:
   contents: write
-  issues: write # only used by the issue-on-failure step below
 
 jobs:
   concert-match-check:
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: concert-match
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +56,7 @@ jobs:
 
       - name: Check watched trips for new concert matches
         id: check
-        run: node scripts/concert-match-check.mjs
+        run: node scripts/record-check.mjs run --check concert-match --every 168 -- node scripts/concert-match-check.mjs
 
       - name: Commit log if changed
         run: |
@@ -59,29 +70,22 @@ jobs:
             git push
           fi
 
-      # 2026-08-28: this job had no alerting of its own -- a failed run
-      # (or, per GitHub's default, a scheduled workflow that gets
-      # auto-disabled after 60 days with no repo activity, though that
-      # doesn't apply here since this repo sees regular pushes) just sat
-      # quiet in the Actions tab, nobody would notice unless they went
-      # looking. Same issue-on-failure pattern as test.yml's scheduled
-      # site-health checks: default GITHUB_TOKEN only, checks for an
-      # already-open issue with the same title first so a run of
-      # consecutive failures comments on one issue instead of opening a
-      # new one each week.
-      - name: Open or update tracking issue if this run failed
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="Weekly concert match check failed"
-          BODY="scripts/concert-match-check.mjs (or the commit/push step after it) failed on the scheduled Monday run.
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
 
-          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --json number,title \
-            --jq '[.[] | select(.title == "'"$TITLE"'")] | .[0].number // empty')
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
-          fi
+  # Writes only checks.json on the check-status branch. See record-check.mjs.
+  record-status:
+    needs: [concert-match-check]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record

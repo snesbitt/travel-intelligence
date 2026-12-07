@@ -22,12 +22,32 @@ on:
     # still passes on the previous day's write (about 24h old).
     - cron: "0 18 * * *"
 
+# 2026-12-07: results go to the daily sites brief, not to Susan's inbox.
+# The scheduled run used to open the "Scheduled site-health check failed"
+# issue and turn red, and both of those email her. Her words: "i don't want
+# more emails tied to these checks they should ping you and you make updates
+# and changes after we've decided". Now every check, npm test included,
+# writes its result as a step output; on the schedule the run stays green
+# and the record-status job writes the results to checks.json on the
+# check-status branch, which the brief reads. On a push or pull request the
+# tests still fail red, so a broken change cannot merge quietly, and the
+# 45-day valuation hard stop in check-content-drift.mjs still blocks pushes.
+# See scripts/record-check.mjs.
+
 jobs:
   test:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write # only used by the scheduled-run issue-on-failure step below
+    outputs:
+      check: tests
+      every_hours: "24"
+      report_tests: ${{ steps.tests.outputs.report }}
+      report_deploy: ${{ steps.deploy_fresh.outputs.report }}
+      report_integrity: ${{ steps.integrity.outputs.report }}
+      report_smoke: ${{ steps.smoke.outputs.report }}
+      report_valuations: ${{ steps.valuations_due.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,19 +60,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Red on a push or pull request, as before. On the daily schedule a
+      # failure (for example the 45-day valuation hard stop) is recorded
+      # instead, so it reaches the brief rather than an inbox.
       - name: Run tests
-        run: npm test
+        id: tests
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        run: node scripts/record-check.mjs run --check tests --every 24 -- npm test
 
       # Everything below this line runs ONLY on the daily schedule, not on
       # every push/PR: these hit the LIVE site over the network (a push's
       # deploy freshness can legitimately still be building for a few
-      # minutes right after the push lands), and opening a tracking issue
-      # on every PR run would be noise, not signal.
+      # minutes right after the push lands).
 
       - name: Check deploy freshness
         id: deploy_fresh
         if: github.event_name == 'schedule'
-        run: npm run check:deploy
+        run: node scripts/record-check.mjs run --check deploy-fresh --every 24 -- npm run check:deploy
         continue-on-error: true
 
       - name: Check watched-trips integrity
@@ -65,7 +89,7 @@ jobs:
         # scripts/check-integrity.mjs's header for exactly what it can
         # and can't verify without a Blobs credential this repo doesn't
         # have.
-        run: node scripts/check-integrity.mjs
+        run: node scripts/record-check.mjs run --check watched-trips-integrity --every 24 -- node scripts/check-integrity.mjs
         continue-on-error: true
 
       - name: Smoke test live functions
@@ -80,7 +104,7 @@ jobs:
         # watched-trips.mjs specifically. Skips watch-check.mjs and
         # concert-match-check.mjs on purpose: schedule-only, no safe
         # read-only path to ping without triggering a real search/write.
-        run: node scripts/smoke.mjs
+        run: node scripts/record-check.mjs run --check function-smoke --every 24 -- node scripts/smoke.mjs
         continue-on-error: true
 
       - name: Check TPG valuations refresh is not due
@@ -88,45 +112,30 @@ jobs:
         if: github.event_name == 'schedule'
         # Read-only early warning added 2026-10-20. The hard 45-day stop in
         # npm test (check-content-drift.mjs) only fires after the deadline
-        # and blocks every push; this opens the tracking issue as soon as
-        # TPG has published a newer month, weeks before that. See
+        # and blocks every push; this reports as soon as TPG has published
+        # a newer month, weeks before that. See
         # scripts/check-valuations-due.mjs.
-        run: node scripts/check-valuations-due.mjs
+        run: node scripts/record-check.mjs run --check valuations-due --every 24 -- node scripts/check-valuations-due.mjs
         continue-on-error: true
 
-      - name: Open or update tracking issue if a scheduled site check failed
-        if: >-
-          github.event_name == 'schedule' &&
-          (steps.deploy_fresh.outcome == 'failure' || steps.integrity.outcome == 'failure' || steps.smoke.outcome == 'failure' || steps.valuations_due.outcome == 'failure')
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Schedule and pushes to main only. The only job here with write access,
+  # and it writes only checks.json on the check-status branch: never main,
+  # never data. See scripts/record-check.mjs.
+  record-status:
+    needs: [test]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TITLE="Scheduled site-health check failed"
-          BODY="- Deploy freshness: ${{ steps.deploy_fresh.outcome }}
-          - Watched-trips integrity: ${{ steps.integrity.outcome }}
-          - Function smoke test: ${{ steps.smoke.outcome }}
-          - TPG valuations refresh due: ${{ steps.valuations_due.outcome }}
-
-          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --json number,title \
-            --jq '[.[] | select(.title == "'"$TITLE"'")] | .[0].number // empty')
-          # 2026-11-25: a due valuation refresh on its own adds no daily comment
-          # once the issue is open, so it does not send a notice every day.
-          ONLY_VALUATIONS=${{ steps.deploy_fresh.outcome != 'failure' && steps.integrity.outcome != 'failure' && steps.smoke.outcome != 'failure' }}
-          if [ -n "$EXISTING" ] && [ "$ONLY_VALUATIONS" = "true" ]; then
-            echo "Issue #$EXISTING is already open for the valuation refresh; no new comment."
-          elif [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
-          fi
-
-      # 2026-11-25, at Susan's request: a due TPG valuation refresh opens the
-      # tracking issue above but no longer fails the job, so it does not send
-      # a "run failed" email every day from the 1st of the month. The hard
-      # 45-day stop in npm test (check-content-drift.mjs) still fails the run.
-      - name: Fail the job if a scheduled site check failed
-        if: >-
-          github.event_name == 'schedule' &&
-          (steps.deploy_fresh.outcome == 'failure' || steps.integrity.outcome == 'failure' || steps.smoke.outcome == 'failure')
-        run: exit 1
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record
