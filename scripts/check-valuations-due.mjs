@@ -15,7 +15,8 @@
 // 2026-10-20), never filled in with a plausible number.
 //
 // Run by the daily scheduled job in .github/workflows/test.yml, which
-// opens or updates the tracking issue when this exits 1. Not part of
+// records a fail in checks.json on the check-status branch (read by the
+// daily sites brief) when this exits 1; it no longer opens an issue (2026-12-07). Not part of
 // `npm test`, so it can never block a push.
 
 import { createRequire } from "node:module";
