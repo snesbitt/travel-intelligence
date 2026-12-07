@@ -23,6 +23,17 @@ if [ -z "${CACHED_COMMIT_REF:-}" ]; then
   exit 1
 fi
 
+# Same commit as the last build -> a diff is trivially empty and would "skip".
+# Netlify sets CACHED_COMMIT_REF to this commit when the build cache is
+# missing, so one lost cache cancels every production deploy after it.
+# Fitness Log stayed on a 2026-11-14 build until 2026-12-07 this way, and
+# Streaming Scout hit it in October. Added here 2026-12-07.
+# Never trust "nothing changed" when there is nothing to compare; build.
+if [ "$CACHED_COMMIT_REF" = "${COMMIT_REF:-}" ]; then
+  echo "netlify-ignore: cached ref equals this commit; nothing to compare, building."
+  exit 1
+fi
+
 # git diff --quiet exits 0 when the listed paths are unchanged (-> skip),
 # non-zero when they changed or refs can't be compared (-> build).
 if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
