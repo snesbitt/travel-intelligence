@@ -51,6 +51,7 @@
       <a href="#phase-12" title="Stopovers in watched trips">12</a>
       <a href="#phase-13" title="Alliance-only watches">13</a>
       <a href="#phase-14" title="A quieter page">14</a>
+      <a href="#phase-15" title="Checks that tell Claude, not your inbox">15</a>
     </nav>
 
     <section class="phase phase--live" id="phase-01">
@@ -255,6 +256,54 @@
         </div>
         <p class="phase__focus">Same logic, less on screen</p>
         <p class="phase__covers">Shipped 2026-11-22. The page had grown busy, so nothing was deleted and a lot was folded. The Trip card now shows origin, destination, dates, what to optimise for and stops. Stopover, a different return city and date flexibility sit under one &ldquo;More&rdquo; line that opens itself if any of them holds a value, so a hidden option can never quietly shape a search. The preference and wallet notes shrank to one line each. Points intelligence folds away. On the results, the recommendation and the top five stay open, and the decision framework, upgrade, award, purchase and insight sections fold under one tap each. The two Watch buttons became one with a Star Alliance tick-box. A second pass the same day made the Refine panel start closed for everyone, folded flight preferences, wallet and the date sweep inside their own lines, shortened the notes under the results tables, and removed the &ldquo;Checking for concert matches&rdquo; line, which could stay on screen when the lookup was slow; a match note now appears only when there is a match. Every field, id and calculation is unchanged. Left as it was: the seat, hotel and baggage fields, which score nothing but stay saved inside Refine.</p>
+      </div>
+    </section>
+
+    <section class="phase phase--live" id="phase-15">
+      <div class="phase__rail">15</div>
+      <div class="phase__body">
+        <div class="phase__head">
+          <h3 class="phase__name">Checks that tell Claude, not your inbox</h3>
+          <span class="phase__status phase__status--live">Live</span>
+        </div>
+        <p class="phase__focus">A failed check is one line in the morning brief, not an email</p>
+        <p class="phase__covers">Shipped 2026-12-07. The scheduled checks used to open a GitHub issue and turn the run red, and every failure sent an email. Now each check writes pass or fail, with one reason, to a small status file that the daily sites brief reads. A failing test on a push still stops the push, and the 45-day valuation limit still blocks it. Smaller fixes from the same two weeks: the watch check, which re-prices each trip every other day, moved to 10 am Pacific on 2026-11-25; a due valuation refresh stopped failing the daily run the same day; the points valuations were copied from the December 2026 table on 2026-12-02; and crawlers now get a robots.txt instead of a 404.</p>
+      </div>
+    </section>
+
+    <section class="phase phase--future" id="phase-16">
+      <div class="phase__rail">16</div>
+      <div class="phase__body">
+        <div class="phase__head">
+          <h3 class="phase__name">Fewer fields, same answers</h3>
+          <span class="phase__status phase__status--planned">Future</span>
+        </div>
+        <p class="phase__focus">Remove the four fields that change no score</p>
+        <p class="phase__covers">Preferred seat, preferred hotel brand, checked bags and carry-on-only are saved, but they change nothing. Live fare data says nothing about seats, hotels or bags, so scoring them would be invention. Phase 14 folded them away inside Refine. This phase removes them, so every control left on the page does real work. Values already saved stay harmless. It depends on nothing and comes first because it is the smallest real cut.</p>
+      </div>
+    </section>
+
+    <section class="phase phase--future" id="phase-17">
+      <div class="phase__rail">17</div>
+      <div class="phase__body">
+        <div class="phase__head">
+          <h3 class="phase__name">Open a trip from a link</h3>
+          <span class="phase__status phase__status--planned">Future</span>
+        </div>
+        <p class="phase__focus">One tap opens a scored trip, from a phone or from Claude</p>
+        <p class="phase__covers">Every trip starts with the form today. A link that carries the origin, destination and dates would open the page with the search already run. Claude could hand over a scored trip as one tap, and a trip could be shared from a phone. The hard part is cost: each opened link spends one live search from the 100-a-month quota, so a link runs the search once and never starts a watch. Watches stay behind the edit key.</p>
+      </div>
+    </section>
+
+    <section class="phase phase--future" id="phase-18">
+      <div class="phase__rail">18</div>
+      <div class="phase__body">
+        <div class="phase__head">
+          <h3 class="phase__name">Price moves in the morning brief</h3>
+          <span class="phase__status phase__status--planned">Future</span>
+        </div>
+        <p class="phase__focus">Hear about a real drop without opening the page</p>
+        <p class="phase__covers">Watched trips are re-priced about every other day, but the change shows only on the page. This phase adds one line per real move to the status file from phase 15, so the daily brief can name it. No email, no account, no new delivery channel. It depends on phase 15, which is live.</p>
       </div>
     </section>
 
