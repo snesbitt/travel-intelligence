@@ -3,16 +3,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-07T16:32:22.580Z",
+      "checked_at": "2026-12-07T16:52:45.014Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-07T16:32:22.580Z",
+      "last_pass_at": "2026-12-07T16:52:45.014Z",
       "trigger": "push",
       "workflow": "Tests",
       "job": "test",
-      "commit": "513d78a",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/47867578318",
+      "commit": "f256704",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/47871785774",
       "history": [
+        {
+          "at": "2026-12-07T16:52:45.014Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-07T16:32:22.580Z",
           "result": "pass"
@@ -23,5 +27,5 @@
   "schema": 1,
   "repo": "snesbitt/travel-intelligence",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-07T16:32:22.580Z"
+  "updated_at": "2026-12-07T16:52:45.014Z"
 }
