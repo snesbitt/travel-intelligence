@@ -1,0 +1,5 @@
+# Travel Intelligence. Every page stays open to search engines. This
+# file exists so /robots.txt answers 200 instead of 404. /.netlify/
+# holds Function endpoints, which are not pages.
+User-agent: *
+Disallow: /.netlify/
