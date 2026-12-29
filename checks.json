@@ -3,16 +3,20 @@
     "concert-match": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-22T00:25:30.094Z",
+      "checked_at": "2026-12-29T01:47:16.583Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-22T00:25:30.094Z",
+      "last_pass_at": "2026-12-29T01:47:16.583Z",
       "trigger": "schedule",
       "workflow": "Weekly concert match check",
       "job": "concert-match-check",
-      "commit": "2c1afea",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/50934725108",
+      "commit": "73d1336",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52427778070",
       "history": [
+        {
+          "at": "2026-12-29T01:47:16.583Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-22T00:25:30.094Z",
           "result": "pass"
@@ -386,5 +390,5 @@
   "schema": 1,
   "repo": "snesbitt/travel-intelligence",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-29T01:33:36.883Z"
+  "updated_at": "2026-12-29T01:47:16.583Z"
 }
