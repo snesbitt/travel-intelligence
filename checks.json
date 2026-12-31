@@ -34,16 +34,20 @@
     "deploy-fresh": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-30T23:46:33.084Z",
+      "checked_at": "2026-12-31T23:15:23.774Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-30T23:46:33.084Z",
+      "last_pass_at": "2026-12-31T23:15:23.774Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "77b68f3",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52861144176",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/53053926519",
       "history": [
+        {
+          "at": "2026-12-31T23:15:23.774Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-30T23:46:33.084Z",
           "result": "pass"
@@ -94,10 +98,6 @@
         },
         {
           "at": "2026-12-18T21:41:11.315Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-17T21:52:31.083Z",
           "result": "pass"
         }
       ]
@@ -105,16 +105,20 @@
     "function-smoke": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-30T23:46:33.084Z",
+      "checked_at": "2026-12-31T23:15:23.774Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-30T23:46:33.084Z",
+      "last_pass_at": "2026-12-31T23:15:23.774Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "77b68f3",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52861144176",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/53053926519",
       "history": [
+        {
+          "at": "2026-12-31T23:15:23.774Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-30T23:46:33.084Z",
           "result": "pass"
@@ -165,10 +169,6 @@
         },
         {
           "at": "2026-12-18T21:41:11.315Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-17T21:52:31.083Z",
           "result": "pass"
         }
       ]
@@ -176,16 +176,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-30T23:46:33.084Z",
+      "checked_at": "2026-12-31T23:15:23.774Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-30T23:46:33.084Z",
+      "last_pass_at": "2026-12-31T23:15:23.774Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "77b68f3",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52861144176",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/53053926519",
       "history": [
+        {
+          "at": "2026-12-31T23:15:23.774Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-30T23:46:33.084Z",
           "result": "pass"
@@ -236,10 +240,6 @@
         },
         {
           "at": "2026-12-18T21:41:11.315Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-17T21:52:31.083Z",
           "result": "pass"
         }
       ]
@@ -247,16 +247,20 @@
     "valuations-due": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-30T23:46:33.084Z",
+      "checked_at": "2026-12-31T23:15:23.774Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-30T23:46:33.084Z",
+      "last_pass_at": "2026-12-31T23:15:23.774Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "77b68f3",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52861144176",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/53053926519",
       "history": [
+        {
+          "at": "2026-12-31T23:15:23.774Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-30T23:46:33.084Z",
           "result": "pass"
@@ -307,10 +311,6 @@
         },
         {
           "at": "2026-12-18T21:41:11.315Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-17T21:52:31.083Z",
           "result": "pass"
         }
       ]
@@ -318,16 +318,20 @@
     "watched-trips-integrity": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-30T23:46:33.084Z",
+      "checked_at": "2026-12-31T23:15:23.774Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-30T23:46:33.084Z",
+      "last_pass_at": "2026-12-31T23:15:23.774Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "77b68f3",
-      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/52861144176",
+      "run_url": "https://github.com/snesbitt/travel-intelligence/actions/runs/53053926519",
       "history": [
+        {
+          "at": "2026-12-31T23:15:23.774Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-30T23:46:33.084Z",
           "result": "pass"
@@ -378,10 +382,6 @@
         },
         {
           "at": "2026-12-18T21:41:11.315Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-17T21:52:31.083Z",
           "result": "pass"
         }
       ]
@@ -390,5 +390,5 @@
   "schema": 1,
   "repo": "snesbitt/travel-intelligence",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-30T23:46:33.084Z"
+  "updated_at": "2026-12-31T23:15:23.774Z"
 }
